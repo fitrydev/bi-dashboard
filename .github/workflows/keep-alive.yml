@@ -1,6 +1,7 @@
-# Anti-pause Supabase Free (§9.6): ping harian ke Auth API project produksi.
-# ponytail: hanya health check Auth (tanpa query data). Bila project tetap di-pause,
-# ganti dengan query ringan via PostgREST atau upgrade ke Pro.
+# Anti-pause Supabase Free (§9.6): query harian lewat PostgREST ke project produksi.
+# ponytail: anon tidak punya grant (by design), jadi Postgres menolak dengan 401/42501 —
+# query tetap dieksekusi di DB, itu yang dihitung aktivitas. Bila project tetap di-pause,
+# tambah RPC `keep_alive()` yang di-grant ke anon, atau upgrade ke Pro.
 name: keep-alive
 on:
   schedule:
@@ -16,4 +17,9 @@ jobs:
         env:
           URL: ${{ vars.SUPABASE_URL }}
           KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-        run: curl -fsS --max-time 30 "$URL/auth/v1/health" -H "apikey: $KEY"
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            "$URL/rest/v1/allowed_emails?select=email&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "PostgREST HTTP $code"
+          case "$code" in 200|401|403) ;; *) exit 1 ;; esac

@@ -349,7 +349,7 @@ Dampaknya langsung terasa: 13 tanah idle saat ini akan tepat dinilai 3 atau 4, t
 | 7 — Import/export Excel | ✅ selesai (23 Nov 2026): review keamanan & visual opus tanpa P0, 4 P1 + 10 P2 diperbaiki |
 | 8 — Pengaturan | ✅ selesai (23 Nov 2026): allowlist & peran, parameter berversi (draf → pratinjau dampak → aktivasi, hitung ulang terpisah), rubrik, alias, koreksi massal "perlu review"; review keamanan & visual opus tanpa P0/P1 terbuka |
 | 9 — Hardening: security review, a11y audit, Lighthouse, Playwright e2e | ✅ selesai (24 Nov 2026): review keamanan opus 0 P0, 1 P1 (ganti email → ambil alih allowlist) ditutup; axe 0 pelanggaran di semua halaman; JS dashboard 218 KB gz (target 150, selisih tercatat) |
-| 10 — Deploy | ✅ selesai (24 Nov 2026): Vercel `sin1` + Supabase Free Singapore. Catatan 8 Des 2026: Supabase ter-pause karena keep-alive GitHub Actions tidak pernah jalan (Actions perlu diaktifkan owner) |
+| 10 — Deploy | ✅ selesai (24 Nov 2026): Vercel `sin1` + Supabase Free Singapore. Catatan 8 Des 2026: Supabase ter-pause karena YAML keep-alive tidak valid (`: ` di `run` tanpa kutip) sehingga tidak pernah jalan; diperbaiki + ganti ke query PostgREST |
 
 ### Hasil Fase 0
 - `DESIGN.md` final: token light/dark lolos validator palet `dataviz` (exit 0 kedua mode) dan 116/116 pasangan kontras AA; §12 berisi keputusan dari kritik prototipe.
