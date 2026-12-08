@@ -41,7 +41,7 @@ Keterangan: **I** = input, **F** = formula, **V** = validasi Excel, Fill biru `#
 | B | Nama Aset | I | str (maks 40 karakter) | General | — | 100% | `text` | 52 nama generik berulang ("BANGUNAN KELAS 1/2/3") |
 | C | Jenis Aset | I | str | General | **V list**: Tanah, Bangunan, Gabungan | 100% | `enum asset_type` | Aktual: Bangunan 121, Tanah 15 |
 | D | Distrik/Daerah | I | str | General | — (bebas) | 100% | FK `regions` | Rawan typo, jadi dibuat lookup |
-| E | Alamat/Lokasi | I | str (maks 105 karakter) | General | — | 97% | `text` | 76 baris memakai alamat sama "JAKARTA - KAPERWAJA - DUREN TIGA" |
+| E | Alamat/Lokasi | I | str (maks 105 karakter) | General | — | 97% | `text` | 76 baris memakai satu alamat yang sama (disamarkan) |
 | F | Luas Tanah (m²) | I | int | General | — | 100% | `numeric(14,2)` | 39 baris bernilai 1 (placeholder) |
 | G | Luas Bangunan (m²) | I | — | General | — | **0%** | `numeric(14,2)` null | Kolom mati saat ini |
 | H | Nilai Buku/Estimasi (Rp) | I | int 58 / float 78 | Accounting 2 desimal | — | 100% | `numeric(18,2)` | 44 baris bernilai Rp1 (placeholder) |

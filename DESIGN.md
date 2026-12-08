@@ -544,7 +544,7 @@ Lihat §4.1 #7. Komponen `HeatCell({ score: 1..5 | null })`: 40×32px, angka ten
 
 ### 6.10 Toast "Urungkan"
 
-- Posisi: kanan-bawah desktop, di atas bottom-nav mobile. Lebar maks 360px, `surface-raised`, border `rule-strong`, `shadow-overlay`, radius 4px. Isi: teks ("Aset TANAH DURI KOSAMBI dihapus") + tombol teks "Urungkan" (bergaris bawah, ≥ 44px tinggi area).
+- Posisi: kanan-bawah desktop, di atas bottom-nav mobile. Lebar maks 360px, `surface-raised`, border `rule-strong`, `shadow-overlay`, radius 4px. Isi: teks ("Aset TANAH CONTOH dihapus") + tombol teks "Urungkan" (bergaris bawah, ≥ 44px tinggi area).
 - Durasi 8 detik (hapus), 4 detik (konfirmasi); jeda saat hover/fokus. `role="status"` `aria-live="polite"`. Tidak menumpuk lebih dari 3. Optimistic update: baris hilang dulu, kembali bila gagal atau diurungkan (soft delete).
 
 ### 6.11 Navigasi

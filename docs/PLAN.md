@@ -57,13 +57,14 @@ Arah skala: **1 = risiko sangat rendah, 5 = risiko sangat tinggi** (mis. legalit
 - **136 aset:** 121 Bangunan, 15 Tanah, 0 Gabungan.
 - **Wilayah:** DKI Jakarta 118, Jawa Barat 12, Banten 6.
 - **Total nilai buku ±Rp143,9 M**, sangat terkonsentrasi:
-  - TANAH DURI KOSAMBI CIKARANG (ID 789) Rp22,0 M (15%)
-  - CLUBHOUSE DUREN TIGA Rp11,2 M
-  - TANAH UPB SERANG Rp4,6 M (101.420 m², 76% dari total luas)
+  - aset terbesar (tanah) ±15% dari total nilai
+  - aset kedua (bangunan) ±8%
+  - satu bidang tanah memegang ±76% dari total luas
+  - _(nama, alamat, dan nilai per aset disamarkan, Fase 10)_
 - **Pemanfaatan:** Produktif 123, Idle 13 (semuanya tanah, ±Rp42,4 M nilai idle ≈ 29% portofolio).
 - **Nilai seragam:** Status Hak semuanya "Clean dan Clear", PIC semuanya "Asset Monitoring Department", Tgl monitoring terakhir semuanya 31-12-2026.
 - **Kolom kosong:** Luas Bangunan dan Catatan kosong 100%. Alamat kosong di 4 baris.
-- **Nama generik berulang:** "BANGUNAN KELAS 3" ×22, "KELAS 2" ×18, "KELAS 1" ×12. Ini unit di Duren Tiga, jadi ID adalah satu-satunya pembeda.
+- **Nama generik berulang:** "BANGUNAN KELAS 3" ×22, "KELAS 2" ×18, "KELAS 1" ×12. Ini unit di satu kompleks yang sama, jadi ID adalah satu-satunya pembeda.
 
 ### 2.4 Temuan kualitas data dan bug template
 
@@ -348,7 +349,7 @@ Dampaknya langsung terasa: 13 tanah idle saat ini akan tepat dinilai 3 atau 4, t
 | 7 — Import/export Excel | ✅ selesai (23 Nov 2026): review keamanan & visual opus tanpa P0, 4 P1 + 10 P2 diperbaiki |
 | 8 — Pengaturan | ✅ selesai (23 Nov 2026): allowlist & peran, parameter berversi (draf → pratinjau dampak → aktivasi, hitung ulang terpisah), rubrik, alias, koreksi massal "perlu review"; review keamanan & visual opus tanpa P0/P1 terbuka |
 | 9 — Hardening: security review, a11y audit, Lighthouse, Playwright e2e | ✅ selesai (24 Nov 2026): review keamanan opus 0 P0, 1 P1 (ganti email → ambil alih allowlist) ditutup; axe 0 pelanggaran di semua halaman; JS dashboard 218 KB gz (target 150, selisih tercatat) |
-| 10 — Deploy | ⏭ berikutnya: jalankan `/fase-10` di sesi baru |
+| 10 — Deploy | ✅ selesai (24 Nov 2026): Vercel `sin1` + Supabase Free Singapore. Catatan 8 Des 2026: Supabase ter-pause karena keep-alive GitHub Actions tidak pernah jalan (Actions perlu diaktifkan owner) |
 
 ### Hasil Fase 0
 - `DESIGN.md` final: token light/dark lolos validator palet `dataviz` (exit 0 kedua mode) dan 116/116 pasangan kontras AA; §12 berisi keputusan dari kritik prototipe.
